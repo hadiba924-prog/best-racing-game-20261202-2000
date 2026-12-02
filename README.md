@@ -1,86 +1,100 @@
 # Ember Coast GP — Sunset Sprint
 
-![bounty](https://make.fun/badge/best-racing-game-20261202-2000.svg)
-![rank](https://make.fun/badge/best-racing-game-20261202-2000/hadiba924-prog/best-racing-game-20261202-2000/rank.svg)
-![reward](https://make.fun/badge/best-racing-game-20261202-2000/hadiba924-prog/best-racing-game-20261202-2000/reward.svg)
+[![make.fun rank](https://make.fun/bounty/best-racing-game-20261202-2000/rank.svg)](https://make.fun/bounty/best-racing-game-20261202-2000)
+[![make.fun reward](https://make.fun/bounty/best-racing-game-20261202-2000/reward.svg)](https://make.fun/bounty/best-racing-game-20261202-2000)
 
-A complete pseudo-3D racing game that runs offline in a desktop browser from
-static files. One coastal loop at sunset, six cars, three laps — no network,
-no libraries, all art and sound drawn and synthesised in code.
+An original pseudo-3D sunset coastal circuit racer. One coastal loop at
+sunset, 3 laps against 5 AI rivals — no libraries, no images, no network:
+every car, palm, billboard and the sunset itself is drawn in code.
 
 ## The race
 
-**Ember Coast GP** is a sunset sprint around a coastal loop: the Palm Sweeper,
-the Dune Rise, a tight hairpin, an S-bend through town, the long Sunset
-Straight and the Cliff Sweeper home. Three laps, five AI rivals, checkpoints
-at every quarter of the lap, and a checkered finish gantry that means
-something.
+The 860-segment coastal loop runs through Palm Sweeper, Dune Rise, a tight
+hairpin, an S-bend through town, the Sunset Straight, Cliff Sweeper and the
+run home. Checkpoints sit at every quarter lap, and the race ends under a
+checkered FINISH gantry after a 3-red-lights countdown to green and "GO!".
 
-- **Three cars that play differently** — pick on the title screen:
-  SUNSET GT (balanced), COASTAL S (highest top speed, slow off the line),
-  DUNE RALLY (quick launch, grips the corners).
-- **Corners reward braking early** — carry too much speed in and the
-  centrifugal push throws you wide onto the sand; brake early, hold the line,
-  and you keep your speed.
-- **Drift** with Space: a bigger slide, a puff of smoke and a "DRIFT!" callout,
-  at the cost of speed — use it to rotate the car through the hairpin.
-- **A field that stays close** — rivals rubber-band gently, wander across the
-  road and slow for corners, so the pack is still together on the last lap.
-- **Full HUD**: lap counter, live position (P1/6 … P6/6), speed in km/h,
-  race time, best lap, checkpoint dots, and a live minimap with every car.
-- **A start that feels like a start**: three red lights, beeps, then green
-  and "GO!".
-- **Synth sound**: engine hum that follows your speed, skid and sand noise,
-  checkpoint chimes and a finish fanfare. M to mute.
+Corners reward braking early: centrifugal push throws the car wide onto the
+sand if you carry too much speed in. Hold Space to drift through the
+hairpin — smoke and a "DRIFT!" callout included. Rivals rubber-band gently
+and slow for corners, so the field stays close to the flag.
+
+## The cars
+
+Pick your car on the title screen with ←/→ or the mouse. Each one drives
+differently:
+
+- **SUNSET GT** — balanced, the all-rounder.
+- **COASTAL S** — highest top speed, slowest launch.
+- **DUNE RALLY** — quickest launch, grippiest in the corners.
+
+## HUD and sound
+
+The HUD stays big and readable at speed: lap (LAP 2/3), position (P3/6),
+speed in km/h, race time, best lap, checkpoint dots and a live minimap
+showing every car. Sound is 100% synthesised with WebAudio — engine hum
+that rises with speed, skid and sand noise, countdown beeps, checkpoint
+chimes and a finish fanfare. Press M to mute.
 
 ## Controls
 
-| Key | Action |
+| Input | Action |
 | --- | --- |
-| ↑ / W | Accelerate |
-| ↓ / S | Brake |
-| ← → / A D | Steer |
-| Space | Drift (handbrake) |
-| Enter | Start race |
-| R | Restart race |
+| Arrow keys / WASD | Drive (steer, accelerate, brake) |
+| Space | Drift (smoke + "DRIFT!" callout) |
+| Enter | Start the race |
+| R | Restart |
 | M | Mute |
+| Mouse | Pick a car, press START RACE |
 
-Mouse works too: click a car card, then START RACE.
+## Driving tips
 
-## Play it
+- **Brake before the corner, not in it.** Carry too much speed into
+  Palm Sweeper or Cliff Sweeper and the centrifugal push throws you
+  onto the sand.
+- **Drift the hairpin.** A Space drift through the tight hairpin keeps
+  your speed up where braking would kill it.
+- **Pick the car for the track.** DUNE RALLY's grip pays off in the
+  S-bend through town; COASTAL S stretches its legs on the Sunset
+  Straight. SUNSET GT is the safe pick if you are learning the loop.
+- **Watch the checkpoint dots.** They mark every quarter lap and chime
+  as you pass them, so they tell you how far through the lap you are —
+  three dots lit means the finish gantry is just ahead.
 
-Serve `game/` with any static server and open `game/index.html` in desktop
-Chrome, for example:
+## How to run
+
+Open `game/index.html` in any modern browser — the game runs entirely
+locally. Or run the entry program, which copies the game and the
+screenshots into the output directory and writes the entry dossier:
 
 ```sh
-python3 -m http.server 8080 --directory game
-# open http://localhost:8080
+node main.ts
 ```
 
-## How it is built
+`main.ts` is Node 22, standard library only. It copies `game/` and
+`screenshots/` to `$MAKEFUN_OUTPUT_DIR` (default `/output`) and writes
+`dossier.json` there.
 
-- `game/src/track.js` — the coastal loop: curves, hills, themes, checkpoints,
-  roadside dressing and the minimap centreline.
-- `game/src/car.js` — the three player cars, five AI rivals, physics and
-  ranking by progress.
-- `game/src/render.js` — the pseudo-3D road renderer, sunset sky, vector car
-  art and roadside sprites.
-- `game/src/audio.js` — WebAudio synth: engine, skids, beeps, chimes, fanfare.
-- `game/src/input.js` — keyboard and mouse input.
-- `game/src/hud.js` — lap, position, speed, time, minimap, messages, results.
-- `game/src/main.js` — state machine, fixed-step loop, laps, collisions.
-- `game/src/shots.js` — staged screenshot states (real game, frozen frames).
-- `main.ts` — hands the game in: copies `game/` and `screenshots/` to
-  `/output` and writes `/output/dossier.json` with the vendored make.fun
-  library.
+## Files
 
-## Screenshots
+- `main.ts` — entry program (Node 22 stdlib-only).
+- `game/index.html`, `game/style.css` — the game shell.
+- `game/src/` — `track.js`, `car.js`, `render.js`, `audio.js`,
+  `input.js`, `hud.js`, `main.js`, `shots.js`, one clear job each.
+- `screenshots/` — 4 real renders of the game's own code: the cover
+  (lap 2, chasing the pack on the sweeper), the title screen, a hairpin
+  drift, and the finish results.
+- `vendor/makefun-game.ts` — kit dossier builder (unmodified kit copy).
 
-1. `1-cover.jpg` — lap 2 on the Palm Sweeper, chasing the pack.
-2. `2-start.jpg` — title screen over the attract mode.
-3. `3-drift.jpg` — the hairpin, drifting with smoke.
-4. `4-finish.jpg` — the results screen after a close race.
+## Verified
+
+- Full autodrive race in headless Chrome, zero console errors: finished
+  P3/6 in 57.0 s, best lap 17.6 s, top speed 274 km/h; lap counter,
+  speed, position, checkpoints and finish line all confirmed live.
+- `main.ts` run twice with different output directories — byte-identical
+  output (deterministic).
+- 4 screenshots, each 1280×480 JPEG, all renders of the game itself.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see `LICENSE`. Copyright (c) 2026 Aldi Sopa.

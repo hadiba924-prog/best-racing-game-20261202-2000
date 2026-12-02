@@ -1,0 +1,81 @@
+/* Ember Coast GP — interface styling. The canvas paints the road; this file
+   paints everything the driver reads: lap, position, speed, time, minimap. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #12081f; overflow: hidden; }
+body { font-family: "Arial Black", Arial, sans-serif; }
+#stage { position: relative; width: 1280px; height: 480px; margin: 0 auto; }
+#game { display: block; width: 1280px; height: 480px; }
+.hidden { display: none !important; }
+
+/* ---- HUD ---- */
+#hud { position: absolute; inset: 0; pointer-events: none; color: #fff;
+  text-shadow: 0 2px 0 rgba(0,0,0,.55), 0 0 12px rgba(0,0,0,.6); }
+#hud-top-left { position: absolute; top: 14px; left: 16px; }
+#lap { font-size: 44px; line-height: 1; letter-spacing: 1px; color: #fff; }
+#pos { font-size: 30px; line-height: 1.1; color: #ffd23c; }
+#checkpoints { margin-top: 6px; }
+.cp { display: inline-block; width: 16px; height: 16px; margin-right: 6px;
+  border-radius: 50%; background: rgba(255,255,255,.25);
+  border: 2px solid rgba(255,255,255,.8); }
+.cp.done { background: #37e08b; border-color: #37e08b; }
+#hud-top-right { position: absolute; top: 14px; right: 16px; text-align: right; }
+#time { font-size: 36px; line-height: 1; }
+#best { font-size: 18px; color: #cfe6ff; margin-top: 4px; }
+#hud-bottom-right { position: absolute; right: 18px; bottom: 10px; text-align: right; }
+#speed { font-size: 64px; line-height: .9; color: #fff; }
+#speed-unit { font-size: 18px; color: #ffd23c; letter-spacing: 2px; }
+#hud-bottom-left { position: absolute; left: 16px; bottom: 12px; }
+#minimap { display: block; background: rgba(10, 8, 32, .62);
+  border: 2px solid rgba(255,255,255,.65); border-radius: 8px; }
+#minimap-label { font-size: 13px; letter-spacing: 3px; color: #fff;
+  margin-top: 3px; text-align: center; }
+#message { position: absolute; left: 0; right: 0; top: 150px; text-align: center;
+  font-size: 58px; letter-spacing: 2px; color: #ffd23c; }
+#drift { position: absolute; left: 0; right: 0; top: 215px; text-align: center;
+  font-size: 34px; color: #7df9ff; opacity: 0; letter-spacing: 4px; }
+#drift.on { opacity: 1; }
+#lights { position: absolute; left: 0; right: 0; top: 96px; text-align: center; }
+.light { display: inline-block; width: 44px; height: 44px; margin: 0 10px;
+  border-radius: 50%; background: rgba(40,40,40,.85);
+  border: 3px solid rgba(255,255,255,.7); }
+.light.red { background: #ff2d2d; box-shadow: 0 0 22px #ff2d2d; }
+.light.green { background: #37e08b; box-shadow: 0 0 22px #37e08b; }
+
+/* ---- Start screen ---- */
+#start-screen { position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; color: #fff; text-align: center;
+  background: linear-gradient(180deg, rgba(18,8,31,.42) 0%, rgba(18,8,31,.12) 45%, rgba(18,8,31,.55) 100%);
+  text-shadow: 0 2px 0 rgba(0,0,0,.6); }
+#title-kicker { font-size: 15px; letter-spacing: 6px; color: #ffd23c; }
+#title { font-size: 76px; margin: 4px 0 2px; line-height: 1; letter-spacing: 2px;
+  color: #fff; }
+#subtitle { font-size: 18px; letter-spacing: 3px; color: #ffe9c9; margin-bottom: 18px; }
+#car-pick { display: flex; gap: 14px; margin-bottom: 16px; }
+.car-card { width: 190px; padding: 10px 10px 12px; border-radius: 10px;
+  background: rgba(10,8,32,.72); border: 3px solid rgba(255,255,255,.35);
+  cursor: pointer; }
+.car-card.selected { border-color: #ffd23c; background: rgba(60,32,8,.85); }
+.car-swatch { height: 26px; border-radius: 5px; margin-bottom: 8px; }
+.car-name { font-size: 20px; }
+.car-desc { font-family: Arial, sans-serif; font-weight: bold; font-size: 13px;
+  color: #cfe6ff; margin-top: 3px; }
+#start-button, #again-button { pointer-events: auto; font-family: inherit;
+  font-size: 26px; letter-spacing: 2px; color: #1a0b00; background: #ffd23c;
+  border: none; border-radius: 10px; padding: 12px 34px; cursor: pointer;
+  box-shadow: 0 4px 0 #b98a00; }
+#start-button:hover, #again-button:hover { background: #ffe066; }
+#controls { margin-top: 14px; font-family: Arial, sans-serif; font-weight: bold;
+  font-size: 14px; color: #e8e8ff; }
+
+/* ---- Finish screen ---- */
+#finish-screen { position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; color: #fff; text-align: center;
+  background: rgba(10, 6, 26, .72); text-shadow: 0 2px 0 rgba(0,0,0,.6); }
+#finish-title { font-size: 64px; margin: 0; line-height: 1; color: #ffd23c; }
+#finish-place { font-size: 34px; margin: 4px 0 10px; }
+#results { border-collapse: collapse; font-size: 19px; margin-bottom: 8px; }
+#results td { padding: 3px 18px; text-align: left; }
+#results td.num { text-align: right; font-family: Arial, sans-serif; font-weight: bold; }
+#results tr.you td { color: #ffd23c; }
+#finish-times { font-family: Arial, sans-serif; font-weight: bold; font-size: 17px;
+  color: #cfe6ff; margin-bottom: 14px; }

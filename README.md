@@ -1,7 +1,8 @@
 # Ember Coast GP — Sunset Sprint
 
-[![make.fun rank](https://make.fun/bounty/best-racing-game-20261202-2000/rank.svg)](https://make.fun/bounty/best-racing-game-20261202-2000)
-[![make.fun reward](https://make.fun/bounty/best-racing-game-20261202-2000/reward.svg)](https://make.fun/bounty/best-racing-game-20261202-2000)
+[![make.fun · best-racing-game-20261202-2000](https://make.fun/badge/best-racing-game-20261202-2000.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+[![rank](https://make.fun/badge/best-racing-game-20261202-2000/hadiba924-prog/best-racing-game-20261202-2000/rank.svg)](https://make.fun/bounty/best-racing-game-20261202-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+[![reward](https://make.fun/badge/best-racing-game-20261202-2000/hadiba924-prog/best-racing-game-20261202-2000/reward.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
 
 An original pseudo-3D sunset coastal circuit racer. One coastal loop at
 sunset, 3 laps against 5 AI rivals — no libraries, no images, no network:
@@ -81,6 +82,10 @@ node main.ts
 - `game/index.html`, `game/style.css` — the game shell.
 - `game/src/` — `track.js`, `car.js`, `render.js`, `audio.js`,
   `input.js`, `hud.js`, `main.js`, `shots.js`, one clear job each.
+  `shots.js` stages the screenshot states: it starts the real game,
+  drives it with the real autopilot for a fixed number of steps, then
+  renders one frame and freezes — every pixel in a screenshot comes
+  from the game's own renderer, nothing drawn by hand.
 - `screenshots/` — 4 real renders of the game's own code: the cover
   (lap 2, chasing the pack on the sweeper), the title screen, a hairpin
   drift, and the finish results.
